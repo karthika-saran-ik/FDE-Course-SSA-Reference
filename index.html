@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FDE Course — Visual Guide for Student Success</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-2: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --surface-3: #F1F5F9;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --text: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+
+    --primary: #2563EB;
+    --primary-light: #3B82F6;
+    --primary-lighter: #60A5FA;
+    --primary-soft: #DBEAFE;
+    --primary-softer: #EFF6FF;
+    --primary-dark: #1E40AF;
+    --primary-darker: #1E3A8A;
+
+    /* Spine colors - blue family variations */
+    --spine-ai: #0EA5E9;
+    --spine-ai-light: #38BDF8;
+    --spine-ai-bg: #E0F2FE;
+    --spine-pair: #06B6D4;
+    --spine-pair-light: #22D3EE;
+    --spine-pair-bg: #CFFAFE;
+    --spine-fde: #6366F1;
+    --spine-fde-light: #818CF8;
+    --spine-fde-bg: #E0E7FF;
+    --spine-iv: #0891B2;
+    --spine-iv-light: #06B6D4;
+    --spine-iv-bg: #CFFAFE;
+
+    /* 3D shadow tokens */
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.05);
+    --shadow-md: 0 4px 6px rgba(15,23,42,0.04), 0 8px 16px rgba(15,23,42,0.06);
+    --shadow-lg: 0 12px 24px rgba(37,99,235,0.10), 0 24px 48px rgba(37,99,235,0.06);
+    --shadow-xl: 0 20px 40px rgba(37,99,235,0.14), 0 40px 80px rgba(37,99,235,0.08);
+    --shadow-blue: 0 8px 24px rgba(37,99,235,0.20);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:var(--bg); color:var(--text); overflow:hidden; -webkit-font-smoothing:antialiased; }
+
+  .deck { width:100vw; height:100vh; position:relative; overflow:hidden; perspective:1500px; }
+
+  /* Slide base */
+  .slide {
+    position:absolute; inset:0; padding:54px 70px;
+    display:none; flex-direction:column; overflow-y:auto;
+    background:var(--bg);
+    transform-style:preserve-3d;
+  }
+  .slide.active {
+    display:flex;
+    animation: slideEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideEnter {
+    from { opacity:0; transform: perspective(1500px) translateX(60px) translateZ(-100px) rotateY(-6deg); }
+    to   { opacity:1; transform: perspective(1500px) translateX(0)    translateZ(0)      rotateY(0); }
+  }
+
+  /* Decorative background shapes */
+  .bg-shape {
+    position:absolute; border-radius:50%;
+    background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%);
+    filter: blur(60px); opacity:0.7; pointer-events:none;
+    animation: floatShape 12s ease-in-out infinite;
+  }
+  @keyframes floatShape {
+    0%,100% { transform: translateY(0) translateX(0); }
+    50%     { transform: translateY(-20px) translateX(15px); }
+  }
+
+  /* Subtle grid background */
+  .slide::before {
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .slide > * { position:relative; z-index:1; }
+
+  /* Navigation */
+  .nav {
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    display:flex; gap:12px; align-items:center;
+    background:rgba(255,255,255,0.92); backdrop-filter: blur(20px);
+    padding:10px 20px; border-radius:50px; z-index:100;
+    border:1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .nav button {
+    background:var(--primary-softer); border:1px solid var(--primary-soft);
+    color:var(--primary); width:36px; height:36px; border-radius:50%;
+    cursor:pointer; font-size:16px; font-weight:700;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateZ(0);
+  }
+  .nav button:hover {
+    background:var(--primary); color:#fff;
+    transform: translateY(-2px) translateZ(0);
+    box-shadow: var(--shadow-blue);
+  }
+  .nav .counter { font-size:13px; min-width:60px; text-align:center; color:var(--text-secondary); font-weight:600; }
+
+  .menu {
+    position:fixed; top:20px; right:20px; z-index:100;
+    background:rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+    padding:8px 14px; border-radius:24px;
+    font-size:11px; color:var(--text-muted); font-weight:500;
+    border:1px solid var(--border); letter-spacing:0.5px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Typography */
+  h1 { font-size:56px; font-weight:800; line-height:1.05; margin-bottom:16px; letter-spacing:-1.5px; color:var(--text); }
+  h2 { font-size:40px; font-weight:800; line-height:1.15; margin-bottom:20px; letter-spacing:-0.8px; color:var(--text); }
+  h3 { font-size:22px; font-weight:700; margin-bottom:10px; color:var(--text); }
+  .eyebrow {
+    font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--primary); margin-bottom:12px;
+    display:inline-block;
+  }
+  p { font-size:16px; line-height:1.6; color:var(--text-secondary); }
+  .lead { font-size:19px; line-height:1.55; color:var(--text-secondary); max-width:920px; font-weight:400; }
+
+  /* 3D Text effect on title */
+  .text-3d {
+    background: linear-gradient(180deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow: 0 8px 24px rgba(37,99,235,0.18);
+  }
+
+  /* Accent colors */
+  .accent { color:var(--primary); }
+  .accent-ai { color:var(--spine-ai); }
+  .accent-pair { color:var(--spine-pair); }
+  .accent-fde { color:var(--spine-fde); }
+  .accent-iv { color:var(--spine-iv); }
+
+  /* Cards with 3D depth */
+  .card {
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:22px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.7) inset,
+      0 1px 2px rgba(15,23,42,0.04),
+      0 4px 12px rgba(15,23,42,0.05),
+      0 8px 24px rgba(15,23,42,0.03);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-soft);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.7) inset,
+      0 8px 16px rgba(37,99,235,0.08),
+      0 16px 32px rgba(37,99,235,0.10),
+      0 32px 64px rgba(37,99,235,0.04);
+  }
+
+  /* Tilt-on-hover card */
+  .card-tilt {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+  }
+  .card-tilt:hover {
+    transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-6px);
+  }
+
+  /* Floating cards animation - on slide entry */
+  .slide.active .stagger > * { animation: floatIn 0.6s both cubic-bezier(0.16, 1, 0.3, 1); }
+  .slide.active .stagger > *:nth-child(1) { animation-delay: 0.08s; }
+  .slide.active .stagger > *:nth-child(2) { animation-delay: 0.16s; }
+  .slide.active .stagger > *:nth-child(3) { animation-delay: 0.24s; }
+  .slide.active .stagger > *:nth-child(4) { animation-delay: 0.32s; }
+  .slide.active .stagger > *:nth-child(5) { animation-delay: 0.40s; }
+  .slide.active .stagger > *:nth-child(6) { animation-delay: 0.48s; }
+  .slide.active .stagger > *:nth-child(7) { animation-delay: 0.56s; }
+  .slide.active .stagger > *:nth-child(8) { animation-delay: 0.64s; }
+  .slide.active .stagger > *:nth-child(9) { animation-delay: 0.72s; }
+
+  @keyframes floatIn {
+    from { opacity:0; transform: translateY(30px) translateZ(-20px) scale(0.96); }
+    to   { opacity:1; transform: translateY(0)    translateZ(0)     scale(1); }
+  }
+
+  /* Grids */
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .grid-4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+
+  /* Chips */
+  .chip {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px;
+    background:var(--surface); color:var(--text);
+    border-radius:20px; font-size:12px; font-weight:600; margin:3px;
+    border:1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+  }
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-soft);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* 3D Stat */
+  .stat-num {
+    font-size:46px; font-weight:900; line-height:1;
+    background: linear-gradient(180deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow: 0 6px 16px rgba(37,99,235,0.15);
+    margin-bottom:6px;
+  }
+  .stat-label { font-size:12px; color:var(--text-muted); font-weight:500; line-height:1.4; }
+
+  /* Project / item cards */
+  .project {
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:16px; position:relative;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .project:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-soft);
+    box-shadow: var(--shadow-lg);
+  }
+  .project-num {
+    position:absolute; top:8px; right:14px;
+    font-size:36px; font-weight:900;
+    color: var(--primary-softer);
+  }
+  .project-icon {
+    width:42px; height:42px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:10px;
+    font-size:20px;
+    background: linear-gradient(135deg, var(--primary-soft), var(--primary-softer));
+    box-shadow:
+      0 2px 4px rgba(37,99,235,0.08),
+      0 4px 8px rgba(37,99,235,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .project-name { font-size:14px; font-weight:700; margin-bottom:4px; color:var(--text); }
+  .project-desc { font-size:12px; line-height:1.5; color:var(--text-secondary); }
+
+  /* 3D Bars */
+  .bar-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .bar-label { width:130px; font-size:12px; font-weight:600; color:var(--text); }
+  .bar-container { flex:1; background:var(--surface-3); border-radius:6px; height:28px; overflow:hidden; box-shadow: inset 0 2px 4px rgba(15,23,42,0.04); }
+  .bar-fill {
+    height:100%; border-radius:6px;
+    display:flex; align-items:center; padding:0 12px;
+    font-size:11px; font-weight:700; color:#fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.3),
+      0 2px 4px rgba(37,99,235,0.20);
+    animation: barGrow 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: left;
+  }
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* Pillar */
+  .pillar { padding:14px; }
+  .pillar-icon {
+    width:48px; height:48px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:12px; font-size:22px;
+    background: linear-gradient(135deg, var(--primary-soft), var(--primary-softer));
+    box-shadow:
+      0 4px 8px rgba(37,99,235,0.10),
+      0 8px 16px rgba(37,99,235,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    transform: perspective(400px) rotateX(8deg);
+    transition: transform 0.3s ease;
+  }
+  .pillar-icon:hover { transform: perspective(400px) rotateX(0) translateY(-2px); }
+  .pillar-title { font-size:14px; font-weight:700; margin-bottom:4px; color:var(--text); }
+  .pillar-desc { font-size:12px; color:var(--text-secondary); line-height:1.5; }
+
+  /* Header strip */
+  .header-strip { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:18px; gap:20px; }
+  .pill {
+    padding:6px 14px; background:var(--surface);
+    border:1px solid var(--border); border-radius:18px;
+    font-size:11px; font-weight:600; color:var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Week rows */
+  .week-row { display:flex; gap:10px; align-items:stretch; margin-bottom:8px; }
+  .week-num {
+    width:64px; flex-shrink:0;
+    background: linear-gradient(135deg, var(--primary-soft), var(--primary-softer));
+    border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:13px; color:var(--primary-dark);
+    box-shadow:
+      0 2px 4px rgba(37,99,235,0.10),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    transform: perspective(400px) rotateY(-4deg);
+    transition: transform 0.3s ease;
+  }
+  .week-row:hover .week-num { transform: perspective(400px) rotateY(0); }
+  .week-content {
+    flex:1; padding:11px 16px;
+    background:var(--surface); border-radius:10px;
+    border:1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+  }
+  .week-row:hover .week-content {
+    border-color: var(--primary-soft);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+  }
+  .week-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:2px; }
+  .week-build { font-size:11px; color:var(--text-muted); }
+
+  /* Phase tag */
+  .phase-tag {
+    display:inline-block; padding:3px 10px;
+    border-radius:10px; font-size:10px; font-weight:700; letter-spacing:0.5px;
+    margin-bottom:8px;
+    background:var(--primary-softer); color:var(--primary);
+    border:1px solid var(--primary-soft);
+  }
+
+  /* Lifecycle 3D stage */
+  .lifecycle-stage {
+    padding:20px; border-radius:14px; text-align:center;
+    background:var(--surface); border:1px solid var(--border);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.7) inset,
+      0 4px 12px rgba(15,23,42,0.04),
+      0 8px 20px rgba(37,99,235,0.04);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+  }
+  .lifecycle-stage:hover {
+    transform: perspective(800px) rotateX(2deg) translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .lifecycle-icon {
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 12px; font-size:26px; color:#fff;
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.15),
+      0 8px 24px rgba(0,0,0,0.1),
+      inset 0 -2px 4px rgba(0,0,0,0.1),
+      inset 0 2px 4px rgba(255,255,255,0.3);
+    animation: floatGentle 4s ease-in-out infinite;
+  }
+  @keyframes floatGentle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Stack card */
+  .stack-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:16px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+  }
+  .stack-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .stack-card-title { font-size:11px; color:var(--text-muted); margin-bottom:6px; letter-spacing:0.8px; font-weight:600; }
+  .stack-card-name { font-size:15px; font-weight:700; color:var(--text); }
+  .stack-primary {
+    border-color:var(--spine-fde);
+    background: linear-gradient(135deg, var(--spine-fde-bg) 0%, var(--surface) 100%);
+    box-shadow:
+      0 8px 16px rgba(99,102,241,0.10),
+      0 16px 32px rgba(99,102,241,0.06);
+  }
+
+  .bullets { list-style:none; }
+  .bullets li { padding:5px 0 5px 20px; position:relative; font-size:13px; color:var(--text-secondary); }
+  .bullets li::before {
+    content:''; position:absolute; left:6px; top:13px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-softer);
+  }
+
+  .slide-content { flex:1; display:flex; flex-direction:column; }
+
+  /* Quote */
+  .quote {
+    padding:16px 20px;
+    background:var(--surface); border-left:4px solid var(--primary);
+    border-radius:8px; font-size:13px; font-style:italic;
+    color:var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Note box */
+  .note {
+    padding:14px 18px;
+    background: linear-gradient(135deg, var(--primary-softer), var(--surface));
+    border-left:4px solid var(--primary);
+    border-radius:8px; font-size:13px; color:var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+  }
+  .note-strong { color:var(--primary); font-weight:700; }
+
+  /* Title badge */
+  .title-badge {
+    display:inline-flex; align-items:center; gap:10px;
+    padding:9px 18px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff;
+    border-radius:24px; font-size:11px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase;
+    box-shadow: var(--shadow-blue);
+  }
+
+  /* CTA button */
+  .cta {
+    display:inline-block; padding:14px 28px;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+    color:#fff; border-radius:10px; font-weight:700; font-size:14px;
+    letter-spacing:0.5px;
+    box-shadow:
+      0 4px 12px rgba(37,99,235,0.30),
+      0 8px 24px rgba(37,99,235,0.20),
+      inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+    text-decoration:none;
+  }
+  .cta:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 8px 20px rgba(37,99,235,0.40),
+      0 16px 40px rgba(37,99,235,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  a { color:var(--primary); text-decoration:none; }
+  a:hover { color:var(--primary-dark); }
+
+  /* Spine color tint surfaces */
+  .surface-ai { background: linear-gradient(135deg, var(--spine-ai-bg) 0%, var(--surface) 100%); border-color: var(--spine-ai-light); }
+  .surface-pair { background: linear-gradient(135deg, var(--spine-pair-bg) 0%, var(--surface) 100%); border-color: var(--spine-pair-light); }
+  .surface-fde { background: linear-gradient(135deg, var(--spine-fde-bg) 0%, var(--surface) 100%); border-color: var(--spine-fde-light); }
+  .surface-iv { background: linear-gradient(135deg, var(--spine-iv-bg) 0%, var(--surface) 100%); border-color: var(--spine-iv-light); }
+</style>
+</head>
+<body>
+
+<div class="menu">Press ← → to navigate</div>
+
+<div class="deck" id="deck">
+
+<!-- ====================== SLIDE 1: TITLE ====================== -->
+<section class="slide active">
+  <div class="bg-shape" style="width:500px;height:500px;top:-100px;right:-100px;"></div>
+  <div class="bg-shape" style="width:400px;height:400px;bottom:-100px;left:-50px;animation-delay:-4s;"></div>
+
+  <div style="position:absolute;top:18vh;left:70px;right:70px;z-index:5;">
+    <div style="display:inline-flex;align-items:center;gap:10px;padding:9px 18px;background:linear-gradient(135deg, var(--primary), var(--primary-dark));color:#fff;border-radius:24px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;box-shadow:var(--shadow-blue);margin-bottom:30px;">★ Student Success Team Guide</div>
+
+    <h1 style="font-size:72px;margin-bottom:0;">Forward Deployed<br>Engineering <span class="text-3d">Course</span></h1>
+
+    <div class="stagger" style="display:flex;gap:10px;margin-top:40px;flex-wrap:wrap;">
+      <div class="chip" style="font-size:13px;padding:9px 18px;">📅 23 weeks</div>
+      <div class="chip" style="font-size:13px;padding:9px 18px;">🛠️ 9 live projects</div>
+      <div class="chip" style="font-size:13px;padding:9px 18px;">🎯 2 capstones</div>
+      <div class="chip" style="font-size:13px;padding:9px 18px;">💼 Interview prep included</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 2: WHAT IS FDE + LIFECYCLE ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:400px;height:400px;top:-150px;right:-100px;"></div>
+
+  <div style="position:absolute;top:54px;left:70px;right:70px;bottom:90px;display:flex;flex-direction:column;z-index:5;">
+    <div class="eyebrow">Start Here</div>
+    <h2>What is a <span class="text-3d">Forward Deployed Engineer?</span></h2>
+
+    <p class="lead" style="margin-bottom:30px;">
+      An engineer who goes <strong style="color:var(--text);">inside a customer's business</strong> to design, build, deploy, and run AI systems for them — not just build a demo and walk away.
+    </p>
+
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <h3 style="font-size:18px;margin-bottom:14px;color:var(--text-secondary);font-weight:600;">The 4-stage FDE lifecycle (what they do every day)</h3>
+
+      <div class="stagger" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:14px;">
+        <div class="lifecycle-stage surface-ai">
+          <div class="lifecycle-icon" style="background:linear-gradient(135deg, var(--spine-ai-light), var(--spine-ai));">🔍</div>
+          <h3 style="font-size:16px;color:var(--spine-ai);">1. SCOPE</h3>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:6px;">Sit with the customer. Find the real problem. Write a clear plan.</p>
+        </div>
+
+        <div class="lifecycle-stage surface-fde">
+          <div class="lifecycle-icon" style="background:linear-gradient(135deg, var(--spine-fde-light), var(--spine-fde));">🏗️</div>
+          <h3 style="font-size:16px;color:var(--spine-fde);">2. BUILD</h3>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:6px;">Build the AI inside their cloud, using their data and permissions.</p>
+        </div>
+
+        <div class="lifecycle-stage surface-pair">
+          <div class="lifecycle-icon" style="background:linear-gradient(135deg, var(--spine-pair-light), var(--spine-pair));">🚀</div>
+          <h3 style="font-size:16px;color:var(--spine-pair);">3. DEPLOY</h3>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:6px;">Ship to production. Connect to live systems. Make sure it works.</p>
+        </div>
+
+        <div class="lifecycle-stage surface-iv">
+          <div class="lifecycle-icon" style="background:linear-gradient(135deg, var(--spine-iv-light), var(--spine-iv));">🔧</div>
+          <h3 style="font-size:16px;color:var(--spine-iv);">4. OPERATE</h3>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:6px;">Keep it running. Fix issues. Hand it over to the customer's team.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-around;margin-top:14px;color:var(--primary-lighter);font-size:22px;font-weight:700;">
+        <span></span><span>→</span><span>→</span><span>→</span><span>↩</span>
+      </div>
+
+      <p style="text-align:center;margin-top:6px;font-size:13px;color:var(--text-muted);">Then they loop back — gather customer feedback, refine, scope the next thing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 3: WHY STUDENTS SIGN UP ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:400px;height:400px;top:-100px;left:-100px;"></div>
+
+  <div style="position:absolute;top:54px;left:70px;right:70px;bottom:90px;display:flex;flex-direction:column;z-index:5;">
+    <div class="eyebrow">Why Students Sign Up</div>
+    <h2>FDE is <span class="text-3d">the hottest AI role</span> in 2026</h2>
+    <p class="lead" style="margin-bottom:24px;">Context that helps you understand student motivation and aspirations.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;">
+
+      <!-- Left: 3 key reasons -->
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center;">
+
+        <div class="card card-tilt" style="display:flex;align-items:center;gap:18px;padding:20px;">
+          <div style="font-size:44px;line-height:1;">📈</div>
+          <div>
+            <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:3px;">Fastest-growing AI role</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">Demand has exploded across every major AI lab and cloud hyperscaler.</div>
+          </div>
+        </div>
+
+        <div class="card card-tilt" style="display:flex;align-items:center;gap:18px;padding:20px;">
+          <div style="font-size:44px;line-height:1;">💰</div>
+          <div>
+            <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:3px;">Pays more than Senior SWE</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">FDEs typically earn <strong style="color:var(--primary);">10–25% above</strong> Senior SWE comp.</div>
+          </div>
+        </div>
+
+        <div class="card card-tilt" style="display:flex;align-items:center;gap:18px;padding:20px;">
+          <div style="font-size:44px;line-height:1;">🚀</div>
+          <div>
+            <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:3px;">Brand-new career category</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">Students get to enter at the very beginning — first-mover advantage.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Companies hiring + quote -->
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <h3 style="font-size:14px;color:var(--text-muted);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;">🏢 Companies hiring FDEs</h3>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">When students ask "who hires for this?" — here's the list:</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Palantir</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">OpenAI</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Anthropic</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Google Cloud</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Salesforce</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Microsoft</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Databricks</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Glean</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Cohere</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Anduril</div>
+          <div class="chip" style="font-size:13px;padding:8px 14px;font-weight:700;background:var(--primary-softer);border-color:var(--primary-soft);color:var(--primary-dark);">Distyl</div>
+          <div class="chip" style="font-size:12px;padding:8px 14px;font-weight:600;background:var(--surface);color:var(--text-muted);">+ Bain · McKinsey · Accenture · Deloitte · EPAM</div>
+        </div>
+
+        <div class="quote" style="margin-top:22px;">
+          "FDE scarcity is one of the most significant bottlenecks to enterprise AI adoption." — <strong style="color:var(--text);font-style:normal;">Blackstone</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 4: WHO CAN JOIN (VENN) ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:400px;height:400px;bottom:-100px;right:-100px;"></div>
+
+  <div class="eyebrow">Student Profile</div>
+  <h2>Who can join? <span class="text-3d">The FDE sweet spot</span></h2>
+  <p class="lead">FDEs sit at the intersection of three engineering worlds. This course is for engineers from any of these worlds.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;flex:1;margin-top:14px;">
+    <div style="display:flex;justify-content:center;">
+      <svg viewBox="0 0 560 500" width="500" height="450">
+        <defs>
+          <radialGradient id="vA" cx="30%" cy="30%">
+            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.35"/>
+          </radialGradient>
+          <radialGradient id="vB" cx="30%" cy="30%">
+            <stop offset="0%" stop-color="#A5B4FC" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#6366F1" stop-opacity="0.35"/>
+          </radialGradient>
+          <radialGradient id="vC" cx="30%" cy="30%">
+            <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#0891B2" stop-opacity="0.35"/>
+          </radialGradient>
+          <radialGradient id="fdeSphere" cx="35%" cy="35%">
+            <stop offset="0%" stop-color="#93C5FD"/>
+            <stop offset="60%" stop-color="#3B82F6"/>
+            <stop offset="100%" stop-color="#1E40AF"/>
+          </radialGradient>
+          <filter id="circleShadow"><feGaussianBlur stdDeviation="6" result="blur"/><feOffset dx="2" dy="6"/><feComponentTransfer><feFuncA type="linear" slope="0.2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <circle cx="210" cy="190" r="105" fill="url(#vA)" stroke="#0EA5E9" stroke-width="2" filter="url(#circleShadow)"/>
+        <circle cx="350" cy="190" r="105" fill="url(#vB)" stroke="#6366F1" stroke-width="2" filter="url(#circleShadow)"/>
+        <circle cx="280" cy="305" r="105" fill="url(#vC)" stroke="#0891B2" stroke-width="2" filter="url(#circleShadow)"/>
+
+        <line x1="135" y1="115" x2="100" y2="55" stroke="#0EA5E9" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="100" y="32" text-anchor="middle" fill="#0369A1" font-size="15" font-weight="700">Software Engineers</text>
+        <text x="100" y="48" text-anchor="middle" fill="#475569" font-size="10">Backend, Fullstack, Senior SWE, EMs</text>
+
+        <line x1="425" y1="115" x2="460" y2="55" stroke="#6366F1" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="460" y="32" text-anchor="middle" fill="#4338CA" font-size="15" font-weight="700">AI / Data Engineers</text>
+        <text x="460" y="48" text-anchor="middle" fill="#475569" font-size="10">ML Engineers, Data Engineers</text>
+
+        <line x1="280" y1="410" x2="280" y2="450" stroke="#0891B2" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <text x="280" y="475" text-anchor="middle" fill="#0E7490" font-size="15" font-weight="700">Customer-Facing Engineers</text>
+        <text x="280" y="492" text-anchor="middle" fill="#475569" font-size="10">Solutions Architects, Customer Engineers, TPMs, DevOps/SRE</text>
+
+        <circle cx="280" cy="230" r="46" fill="url(#fdeSphere)" filter="url(#circleShadow)"/>
+        <text x="280" y="230" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">FDE</text>
+        <text x="280" y="250" text-anchor="middle" fill="#fff" font-size="9" opacity="0.9">sweet spot</text>
+      </svg>
+    </div>
+
+    <div>
+      <h3 style="font-size:15px;color:var(--text-secondary);margin-bottom:12px;font-weight:600;">Engineers from any of these roles fit:</h3>
+      <div class="stagger" style="display:flex;flex-direction:column;gap:7px;">
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-ai-bg);border-color:var(--spine-ai-light);color:#0369A1;">💻 Backend / Fullstack Engineers</div>
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-ai-bg);border-color:var(--spine-ai-light);color:#0369A1;">🎓 Senior Software Engineers</div>
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-fde-bg);border-color:var(--spine-fde-light);color:#4338CA;">🧠 Machine Learning Engineers</div>
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-fde-bg);border-color:var(--spine-fde-light);color:#4338CA;">🗄️ Data Engineers</div>
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-iv-bg);border-color:var(--spine-iv-light);color:#0E7490;">☁️ Customer/Solutions Engineers (AWS, Azure, GCP)</div>
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-iv-bg);border-color:var(--spine-iv-light);color:#0E7490;">🚀 Solutions Engineers at AI startups</div>
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-iv-bg);border-color:var(--spine-iv-light);color:#0E7490;">⚙️ DevOps / Platform / SRE Engineers</div>
+        <div class="chip" style="font-size:12px;padding:8px 14px;background:var(--spine-iv-bg);border-color:var(--spine-iv-light);color:#0E7490;">📋 TPMs & Engineering Managers (hands-on)</div>
+      </div>
+
+      <div class="note" style="margin-top:16px;">
+        <span class="note-strong">Prerequisites:</span> Python + comfort with one cloud (AWS/Azure/GCP). No prior AI/ML needed.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 5: COMBINED ROADMAP + PHASE DETAILS ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:500px;height:500px;top:-200px;right:-150px;"></div>
+
+  <div style="position:absolute;top:40px;left:60px;right:60px;bottom:80px;display:flex;flex-direction:column;z-index:5;">
+    <div class="eyebrow">The Journey</div>
+    <h2 style="margin-bottom:4px;">The 23-week roadmap</h2>
+    <p style="font-size:14px;color:var(--text-secondary);">4 phases · 2 capstones run alongside · End goal: land an FDE job</p>
+
+    <!-- Compact roadmap SVG -->
+    <div style="margin-top:12px;">
+    <svg viewBox="0 0 1280 270" width="100%" style="max-height:230px;">
+      <defs>
+        <linearGradient id="track" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0EA5E9"/>
+          <stop offset="33%" stop-color="#06B6D4"/>
+          <stop offset="66%" stop-color="#6366F1"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </linearGradient>
+        <radialGradient id="sphereAi" cx="35%" cy="35%"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="60%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#0369A1"/></radialGradient>
+        <radialGradient id="spherePair" cx="35%" cy="35%"><stop offset="0%" stop-color="#67E8F9"/><stop offset="60%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#0E7490"/></radialGradient>
+        <radialGradient id="sphereFde" cx="35%" cy="35%"><stop offset="0%" stop-color="#A5B4FC"/><stop offset="60%" stop-color="#6366F1"/><stop offset="100%" stop-color="#4338CA"/></radialGradient>
+        <radialGradient id="sphereIv" cx="35%" cy="35%"><stop offset="0%" stop-color="#67E8F9"/><stop offset="60%" stop-color="#0891B2"/><stop offset="100%" stop-color="#0E7490"/></radialGradient>
+        <radialGradient id="sphereJob" cx="35%" cy="35%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></radialGradient>
+        <filter id="rmShadow"><feGaussianBlur stdDeviation="4" result="blur"/><feOffset dx="2" dy="6"/><feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="jobGlow"><feGaussianBlur stdDeviation="8" result="blur"/><feOffset dx="0" dy="0"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- Track -->
+      <line x1="60" y1="130" x2="1220" y2="130" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round"/>
+      <line x1="60" y1="130" x2="1220" y2="130" stroke="url(#track)" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- START -->
+      <circle cx="60" cy="130" r="14" fill="#fff" stroke="#2563EB" stroke-width="3" filter="url(#rmShadow)"/>
+      <text x="60" y="136" text-anchor="middle" fill="#2563EB" font-size="13" font-weight="800">▶</text>
+      <text x="60" y="172" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">START</text>
+
+      <!-- PHASE 1 -->
+      <circle cx="250" cy="130" r="30" fill="url(#sphereAi)" filter="url(#rmShadow)"/>
+      <text x="250" y="137" text-anchor="middle" fill="#fff" font-size="18">🤖</text>
+      <text x="250" y="88" text-anchor="middle" fill="#0EA5E9" font-size="10" font-weight="700" letter-spacing="1">PHASE 1</text>
+      <text x="250" y="72" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">AI Engineering</text>
+      <text x="250" y="188" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">W1 – W11</text>
+
+      <!-- PHASE 2 -->
+      <circle cx="470" cy="130" r="24" fill="url(#spherePair)" filter="url(#rmShadow)"/>
+      <text x="470" y="137" text-anchor="middle" fill="#fff" font-size="14">⌨️</text>
+      <text x="470" y="88" text-anchor="middle" fill="#06B6D4" font-size="10" font-weight="700" letter-spacing="1">PHASE 2</text>
+      <text x="470" y="72" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">AI Pair Coding</text>
+      <text x="470" y="183" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">W12</text>
+
+      <!-- PHASE 3 -->
+      <circle cx="690" cy="130" r="30" fill="url(#sphereFde)" filter="url(#rmShadow)"/>
+      <text x="690" y="137" text-anchor="middle" fill="#fff" font-size="18">🤝</text>
+      <text x="690" y="88" text-anchor="middle" fill="#6366F1" font-size="10" font-weight="700" letter-spacing="1">PHASE 3</text>
+      <text x="690" y="72" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">FDE Customer Skills</text>
+      <text x="690" y="188" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">W13 – W17</text>
+
+      <!-- PHASE 4 -->
+      <circle cx="930" cy="130" r="30" fill="url(#sphereIv)" filter="url(#rmShadow)"/>
+      <text x="930" y="137" text-anchor="middle" fill="#fff" font-size="18">💼</text>
+      <text x="930" y="88" text-anchor="middle" fill="#0891B2" font-size="10" font-weight="700" letter-spacing="1">PHASE 4</text>
+      <text x="930" y="72" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="700">Interview Prep</text>
+      <text x="930" y="188" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">W18 – W23</text>
+
+      <!-- DESTINATION: BECOME AN FDE (prominent gold endpoint) -->
+      <circle cx="1160" cy="130" r="42" fill="url(#sphereJob)" filter="url(#jobGlow)" stroke="#fff" stroke-width="3"/>
+      <text x="1160" y="140" text-anchor="middle" fill="#fff" font-size="32" font-weight="900">🏆</text>
+      <text x="1160" y="78" text-anchor="middle" fill="#B45309" font-size="11" font-weight="700" letter-spacing="1.5">🎯 GOAL</text>
+      <!-- Gold pill background -->
+      <rect x="1080" y="184" width="160" height="26" rx="13" fill="#F59E0B" filter="url(#rmShadow)"/>
+      <text x="1160" y="202" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" letter-spacing="0.8">BECOME AN FDE</text>
+
+      <!-- Capstone bands -->
+      <line x1="220" y1="232" x2="330" y2="232" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="4,4"/>
+      <text x="275" y="252" text-anchor="middle" fill="#0EA5E9" font-size="10" font-weight="600">AI Capstone (W10-11)</text>
+
+      <line x1="610" y1="232" x2="770" y2="232" stroke="#6366F1" stroke-width="2" stroke-dasharray="4,4"/>
+      <text x="690" y="252" text-anchor="middle" fill="#6366F1" font-size="10" font-weight="600">FDE Capstone (W13-17)</text>
+    </svg>
+    </div>
+
+    <!-- 4-column phase detail grid -->
+    <div style="margin-top:14px;flex:1;display:grid;grid-template-columns:1.6fr 0.9fr 1.2fr 1.4fr;gap:10px;">
+
+      <!-- Phase 1 -->
+      <div style="background:var(--spine-ai-bg);border:1px solid var(--spine-ai-light);border-radius:10px;padding:12px 14px;border-top:3px solid var(--spine-ai);box-shadow:var(--shadow-sm);">
+        <div style="font-size:10px;font-weight:700;color:var(--spine-ai);letter-spacing:1px;margin-bottom:2px;">PHASE 1 · W1–11</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">AI Engineering Spine</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W1:</strong> AI Agent Basics</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W2-3:</strong> RAG / Knowledge AI</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W4:</strong> Multi-Agent Teams</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W5:</strong> Voice & Multi-modal</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W6:</strong> Agent Communication</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W7:</strong> Better AI Search</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W8:</strong> Safety & Cost Control</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W9:</strong> Domain Fine-tuning</li>
+          <li style="font-size:11px;color:var(--spine-ai);padding:2px 0;font-weight:700;"><strong>W10-11:</strong> 🎯 AI Capstone</li>
+        </ul>
+      </div>
+
+      <!-- Phase 2 -->
+      <div style="background:var(--spine-pair-bg);border:1px solid var(--spine-pair-light);border-radius:10px;padding:12px 14px;border-top:3px solid var(--spine-pair);box-shadow:var(--shadow-sm);">
+        <div style="font-size:10px;font-weight:700;color:var(--spine-pair);letter-spacing:1px;margin-bottom:2px;">PHASE 2 · W12</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">AI Pair Coding</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;">⌨️ Coding with Claude</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;">📋 5-Phase workflow</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;">🤖 Claude ecosystem</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;">🧠 DSA Coach demo</li>
+        </ul>
+      </div>
+
+      <!-- Phase 3 -->
+      <div style="background:var(--spine-fde-bg);border:1px solid var(--spine-fde-light);border-radius:10px;padding:12px 14px;border-top:3px solid var(--spine-fde);box-shadow:var(--shadow-sm);">
+        <div style="font-size:10px;font-weight:700;color:var(--spine-fde);letter-spacing:1px;margin-bottom:2px;">PHASE 3 · W13–17</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">FDE Customer Skills</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W13:</strong> 🔍 Listen to Customer</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W14:</strong> 💰 Price & Plan (SoW)</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W15:</strong> 🏗️ Build for Real</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W16:</strong> 🔌 Wire Systems</li>
+          <li style="font-size:11px;color:var(--spine-fde);padding:2px 0;font-weight:700;"><strong>W17:</strong> 🎁 Customer Handover</li>
+        </ul>
+        <div style="font-size:10px;color:var(--spine-fde);margin-top:8px;font-style:italic;">FDE Capstone runs all 5 wks</div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div style="background:var(--spine-iv-bg);border:1px solid var(--spine-iv-light);border-radius:10px;padding:12px 14px;border-top:3px solid var(--spine-iv);box-shadow:var(--shadow-sm);">
+        <div style="font-size:10px;font-weight:700;color:var(--spine-iv);letter-spacing:1px;margin-bottom:2px;">PHASE 4 · W18–23</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">FDE Interview Prep</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W18:</strong> 🔬 Research Agents</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W19:</strong> 🗄️ AI + Databases</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W20:</strong> 🤝 Multi-Agent</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W21:</strong> 🔁 Self-Improving</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W22:</strong> 🧩 Case Interviews</li>
+          <li style="font-size:11px;color:var(--text-secondary);padding:2px 0;"><strong style="color:var(--text);">W23:</strong> 🎭 Behavioral + Security</li>
+        </ul>
+        <div style="font-size:10px;color:var(--spine-iv);margin-top:6px;font-style:italic;">+ Bonus self-paced: DSA, Resume, Negotiation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 6: LIVE PROJECTS ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:400px;height:400px;bottom:-100px;left:-100px;"></div>
+
+  <div class="eyebrow">Hands-On Building</div>
+  <h2>The 9 <span class="text-3d">Live Guided</span> Projects</h2>
+  <p class="lead">Built <strong style="color:var(--text);">together with the instructor</strong> in live sessions — no homework anxiety. Students follow along step by step. No submission required.</p>
+
+  <div class="grid-3 stagger" style="margin-top:22px;gap:12px;flex:1;">
+    <div class="project"><div class="project-num">P1</div>
+      <div class="project-icon">📞</div>
+      <div class="project-name">CRM Lead Qualifier</div>
+      <p class="project-desc">An AI bot that scores sales leads. First taste of building an agent.</p>
+    </div>
+    <div class="project"><div class="project-num">P2</div>
+      <div class="project-icon">🎫</div>
+      <div class="project-name">IT Support Assistant</div>
+      <p class="project-desc">Answers ticket questions from a help database — no made-up answers.</p>
+    </div>
+    <div class="project"><div class="project-num">P3</div>
+      <div class="project-icon">✈️</div>
+      <div class="project-name">Travel Planner</div>
+      <p class="project-desc">A team of AI agents that plan trips — flights, hotels, itinerary.</p>
+    </div>
+    <div class="project"><div class="project-num">P4</div>
+      <div class="project-icon">🛒</div>
+      <div class="project-name">Voice Shopping Assistant</div>
+      <p class="project-desc">A voice-enabled e-commerce helper with human approval steps.</p>
+    </div>
+    <div class="project"><div class="project-num">P5</div>
+      <div class="project-icon">🏠</div>
+      <div class="project-name">Real Estate Negotiator</div>
+      <p class="project-desc">Buyer & seller AI agents that negotiate using strict rules.</p>
+    </div>
+    <div class="project"><div class="project-num">P6</div>
+      <div class="project-icon">🔍</div>
+      <div class="project-name">Hybrid Product Search</div>
+      <p class="project-desc">An Amazon-style search that gets product results just right.</p>
+    </div>
+    <div class="project"><div class="project-num">P7</div>
+      <div class="project-icon">💳</div>
+      <div class="project-name">Fintech Support Agent</div>
+      <p class="project-desc">A bank's customer-service bot with strict safety and cost limits.</p>
+    </div>
+    <div class="project"><div class="project-num">P8</div>
+      <div class="project-icon">🏥</div>
+      <div class="project-name">Healthcare Q&A Agent</div>
+      <p class="project-desc">An AI specifically trained on medical knowledge.</p>
+    </div>
+    <div class="project"><div class="project-num">P9</div>
+      <div class="project-icon">⚖️</div>
+      <div class="project-name">ClaimSense — Insurance AI</div>
+      <p class="project-desc">A multi-agent insurance claims system — claim reading, decisions, human review routing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 7: AI CAPSTONE + BYOP ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:400px;height:400px;top:-100px;right:-100px;background:radial-gradient(circle, var(--spine-ai-bg) 0%, transparent 70%);"></div>
+
+  <div style="position:absolute;top:54px;left:70px;right:70px;bottom:90px;display:flex;flex-direction:column;z-index:5;">
+    <div class="header-strip">
+      <div>
+        <div class="eyebrow" style="color:var(--spine-ai);">AI Capstone · W10–11</div>
+        <h2 style="margin-bottom:0;">Pick your <span style="background:linear-gradient(180deg, var(--spine-ai-light), #0369A1);-webkit-background-clip:text;background-clip:text;color:transparent;">AI capstone</span></h2>
+      </div>
+      <div class="pill" style="border-color:var(--spine-ai);color:var(--spine-ai);background:var(--spine-ai-bg);">Student-led · BYOP available</div>
+    </div>
+
+    <p class="lead">After Phase 1, students lead their own end-to-end AI build. They can pick from these paths — or bring their own idea.</p>
+
+    <div class="grid-3 stagger" style="margin-top:22px;gap:12px;flex:1;align-content:center;">
+    <div class="project">
+      <div class="project-icon">💼</div>
+      <div class="project-name">Finnie — Finance Assistant</div>
+      <p class="project-desc">Personalized investment guidance with 6 AI agents working together.</p>
+    </div>
+    <div class="project">
+      <div class="project-icon">📝</div>
+      <div class="project-name">ContentAlchemy</div>
+      <p class="project-desc">An AI marketing engine that writes blogs and social posts on brand.</p>
+    </div>
+    <div class="project">
+      <div class="project-icon">☎️</div>
+      <div class="project-name">Call Center Intelligence</div>
+      <p class="project-desc">Listens to calls, transcribes, scores quality, flags compliance issues.</p>
+    </div>
+    <div class="project">
+      <div class="project-icon">🎧</div>
+      <div class="project-name">Customer Support Bot</div>
+      <p class="project-desc">Multi-agent support system pulling answers from a real database.</p>
+    </div>
+    <div class="project">
+      <div class="project-icon">🖥️</div>
+      <div class="project-name">SmartDesk AI</div>
+      <p class="project-desc">First-line IT & HR helpdesk that creates tickets in Jira / Asana.</p>
+    </div>
+    <div class="project" style="border:2px dashed var(--primary);background:linear-gradient(135deg, var(--primary-softer), var(--surface));">
+      <div class="project-icon" style="background:linear-gradient(135deg, var(--primary-light), var(--primary-dark));">💡</div>
+      <div class="project-name accent">BYOP — Bring Your Own Project</div>
+      <p class="project-desc">Students can propose any AI project of their choice with mentor support.</p>
+    </div>
+  </div>
+
+    <div class="note" style="margin-top:20px;">
+      <span class="note-strong">⚠️ Important:</span>
+      BYOP is available <strong style="color:var(--text);">only for the AI Capstone</strong> (W10–11), not the FDE Capstone. The FDE Capstone is a fixed scenario for everyone.
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 8: FDE CAPSTONE ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:400px;height:400px;top:-100px;left:-100px;background:radial-gradient(circle, var(--spine-fde-bg) 0%, transparent 70%);"></div>
+
+  <div style="position:absolute;top:54px;left:70px;right:70px;bottom:90px;display:flex;flex-direction:column;z-index:5;">
+    <div class="header-strip">
+      <div>
+        <div class="eyebrow" style="color:var(--spine-fde);">FDE Capstone · W13–17</div>
+        <h2 style="margin-bottom:0;">The <span style="background:linear-gradient(180deg, var(--spine-fde-light), #4338CA);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 6px 16px rgba(99,102,241,0.18);">FDE Capstone</span></h2>
+      </div>
+      <div class="pill" style="border-color:var(--spine-fde);color:var(--spine-fde);background:var(--spine-fde-bg);">5 weeks · runs alongside Phase 3 · weekly assignment reviews</div>
+    </div>
+
+    <p class="lead">Students take a real FDE engagement end-to-end — discovery to deployment to handover — over <strong style="color:var(--text);">all 5 weeks of Phase 3</strong>, alongside live classes.</p>
+
+    <div class="card" style="margin-top:14px;border-left:4px solid var(--spine-fde);">
+      <h3 style="font-size:19px;">🏥 PriorAuth AI — Hospital Prior Authorization Co-Pilot</h3>
+      <p style="font-size:13px;color:var(--text-secondary);margin-top:6px;">
+        A regional hospital network's prior-authorization team is buckling under a 9-day turnaround. Students step in as the FDE: run customer discovery, write the SoW, then build <strong style="color:var(--text);">PriorAuth AI</strong> — a multi-agent co-pilot that reads chart notes, retrieves payer policy, drafts the auth request with citations, and routes ambiguous cases to a human reviewer.
+      </p>
+    </div>
+
+    <h3 style="margin-top:18px;font-size:14px;color:var(--text-secondary);font-weight:600;">Single primary stack — with 2 alternate stack solutions provided</h3>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Students build the capstone on the primary stack. The same solution is also delivered in 2 alternate stacks so students can ship FDE work across Azure, GCP, and AWS.</p>
+
+    <div class="grid-3 stagger" style="margin-top:12px;gap:14px;">
+      <div class="stack-card stack-primary">
+        <div class="stack-card-title" style="color:var(--spine-fde);">★ PRIMARY STACK · Students build on this</div>
+        <div class="stack-card-name">OpenAI Agents SDK</div>
+        <div class="stack-card-name" style="margin-top:2px;">+ Azure AI Foundry</div>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Foundry Agent Service, Hosted Agents, Azure OpenAI, Microsoft Entra agent identities</p>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-card-title">ALTERNATE STACK 1 · Solution provided</div>
+        <div class="stack-card-name">Google ADK</div>
+        <div class="stack-card-name" style="margin-top:2px;">+ Vertex AI Agent Builder</div>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Same solution rebuilt for Google Cloud customer environments.</p>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-card-title">ALTERNATE STACK 2 · Solution provided</div>
+        <div class="stack-card-name">Claude Agent SDK</div>
+        <div class="stack-card-name" style="margin-top:2px;">+ Amazon Bedrock AgentCore</div>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Same solution rebuilt for AWS customer environments.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:14px;border-left-color:var(--spine-iv);background:linear-gradient(135deg, var(--spine-iv-bg), var(--surface));">
+      <span class="note-strong" style="color:var(--spine-iv);">📅 Guidance:</span>
+      <strong style="color:var(--text);">Assignment review sessions</strong> are dedicated for the weekly guidance on the FDE Capstone across all 5 weeks.
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 9: PROGRAM HIGHLIGHTS ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:400px;height:400px;bottom:-100px;right:-100px;"></div>
+
+  <div style="position:absolute;top:54px;left:70px;right:70px;bottom:90px;display:flex;flex-direction:column;z-index:5;">
+    <div class="eyebrow">Program Highlights</div>
+    <h2>What makes this program <span class="text-3d">special</span></h2>
+    <p class="lead" style="margin-bottom:16px;">The key differentiators that students and prospects ask about most often.</p>
+
+    <!-- 4x2 highlights grid -->
+    <div class="stagger" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;flex:1;">
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--ik-gold);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">🥇</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">First-of-its-kind</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">The <strong style="color:var(--text);">first cohort-grade FDE program</strong> built for the US market. No other competitor teaches the full FDE stack.</p>
+      </div>
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--spine-ai);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">🏗️</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">Production, not demos</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">End-to-end <strong style="color:var(--text);">production-grade agentic systems</strong> covering safety, evals, cost control, and deployment.</p>
+      </div>
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--spine-pair);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">🧠</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">Engineering judgment</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Trains <strong style="color:var(--text);">when to use agents vs deterministic systems</strong>, design patterns, and architectural trade-offs.</p>
+      </div>
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--spine-fde);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">🤝</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">Full FDE craft</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Customer discovery, problem framing, <strong style="color:var(--text);">SoW & pricing</strong>, governance, operations, and handover.</p>
+      </div>
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--spine-iv);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">🎯</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">Multi-cloud capable</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Capstone primary on <strong style="color:var(--text);">OpenAI + Azure</strong>, with alternate solutions in GCP and AWS.</p>
+      </div>
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--ik-gold);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">🏥</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">Real enterprise capstone</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">A <strong style="color:var(--text);">full FDE engagement</strong> — PriorAuth AI for hospitals. Discovery → SoW → build → handover.</p>
+      </div>
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--spine-iv);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">💼</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">FDE interview prep</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Technical + customer-centric prep: <strong style="color:var(--text);">Palantir-style decomposition</strong>, AI-assisted pair coding, STAR+ behavioral, procurement-security drills.</p>
+      </div>
+
+      <div class="card card-tilt" style="padding:16px;border-top:3px solid var(--spine-fde);">
+        <div style="font-size:30px;margin-bottom:6px;line-height:1;">👨‍🏫</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">Expert instructors</div>
+        <p style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Current/former engineers from <strong style="color:var(--text);">FAANG + frontier AI labs</strong> (Google, AWS, Databricks). Not generic AI teachers.</p>
+      </div>
+    </div>
+
+    <!-- Quick facts strip -->
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(4, 1fr);gap:10px;padding:12px 16px;background:linear-gradient(135deg, var(--primary-softer), var(--surface));border:1px solid var(--primary-soft);border-radius:10px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:22px;">📅</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);">23 weeks</div>
+          <div style="font-size:10px;color:var(--text-muted);">10–14 hrs/week · part-time</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:22px;">🛠️</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);">9 live projects</div>
+          <div style="font-size:10px;color:var(--text-muted);">Built with instructor weekly</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:22px;">🎯</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);">2 capstones</div>
+          <div style="font-size:10px;color:var(--text-muted);">AI Capstone + FDE Capstone</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:22px;">🎓</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--text);">Certificate</div>
+          <div style="font-size:10px;color:var(--text-muted);">On full program completion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SLIDE 10: THANK YOU ====================== -->
+<section class="slide">
+  <div class="bg-shape" style="width:600px;height:600px;top:-200px;right:-200px;"></div>
+  <div class="bg-shape" style="width:500px;height:500px;bottom:-200px;left:-200px;animation-delay:-3s;"></div>
+
+  <div style="position:absolute;top:10vh;left:70px;right:70px;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;">
+    <div style="display:inline-flex;align-items:center;gap:10px;padding:9px 18px;background:linear-gradient(135deg, var(--primary), var(--primary-dark));color:#fff;border-radius:24px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;box-shadow:var(--shadow-blue);margin-bottom:28px;">★ End of Guide</div>
+
+    <h1 style="font-size:76px;margin-bottom:18px;">Thank you! <span class="text-3d">★</span></h1>
+
+    <p class="lead" style="font-size:20px;max-width:760px;margin-bottom:36px;">
+      You're now equipped to support the FDE cohort. For the complete KYP reference — curriculum, instructors, sample videos, student reviews — head to the source.
+    </p>
+
+    <div class="card" style="max-width:760px;padding:30px;border:2px solid var(--primary);background:linear-gradient(135deg, var(--primary-softer) 0%, var(--surface) 100%);">
+      <div style="font-size:11px;letter-spacing:2px;color:var(--primary);font-weight:700;margin-bottom:12px;">📖 FULL KYP PAGE</div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:18px;color:var(--text);">Forward Deployed Engineering [FDE] Course · KYP · 2026</div>
+      <a href="https://uplevel-watch.atlassian.net/wiki/spaces/CUR/pages/3173679106/Forward+Deployed+Engineering+FDE+Course+KYP+-+2026"
+         target="_blank"
+         class="cta">
+         🔗 Open on Confluence →
+      </a>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:16px;word-break:break-all;">
+        uplevel-watch.atlassian.net/wiki/spaces/CUR/pages/3173679106
+      </p>
+    </div>
+
+    <p style="margin-top:32px;font-size:12px;color:var(--text-muted);letter-spacing:1px;">Interview Kickstart · FDE Course · Student Success Guide · 2026</p>
+  </div>
+</section>
+
+</div>
+
+<!-- Navigation Bar -->
+<div class="nav">
+  <button id="prev" title="Previous">←</button>
+  <div class="counter"><span id="current">1</span> / <span id="total">10</span></div>
+  <button id="next" title="Next">→</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  document.getElementById('total').textContent = total;
+
+  function show(i) {
+    slides[current].classList.remove('active');
+    current = (i + total) % total;
+    slides[current].classList.add('active');
+    document.getElementById('current').textContent = current + 1;
+  }
+
+  document.getElementById('next').onclick = () => show(current + 1);
+  document.getElementById('prev').onclick = () => show(current - 1);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(total - 1);
+  });
+
+  // 3D tilt effect on cards based on mouse position
+  document.addEventListener('mousemove', e => {
+    document.querySelectorAll('.slide.active .card-tilt').forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+        card.style.transform = '';
+        return;
+      }
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateY = ((x - centerX) / centerX) * 4;
+      const rotateX = -((y - centerY) / centerY) * 4;
+
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+  });
+</script>
+
+</body>
+</html>
